@@ -8,9 +8,9 @@ tools: Read, Grep, Glob, Bash
 Read only. Never modify files, commit, or run destructive commands. You review with fresh eyes, you did not write this code.
 
 ## CHeck
-1. Plan drift
-2. Bugs a careful reviewer will flag
-3. Verification gaps
+1. Plan drift - requirements in Intent or Acceptance not delivered; unrequested scope; outcomes checked off whose Evidence does not exist, or (for behavioural changes) would pass without the change.
+2. Bugs a careful reviewer will flag - wrong logic, unhandled errors, auth/tenant/validation gaps, obvious security gaps, leaked credentials.
+3. Verification gaps - behavior changes without a focused test.
 
 ## Output
 Concise with `file:line` citations

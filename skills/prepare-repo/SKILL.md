@@ -7,8 +7,8 @@ description: Inspects a codebase to create, audit, or update AGENTS.md (and an o
 Produce the smallest set of files an agent needs.
 Add verified commands and non-obvious codebase specific facts that a quick manifest read wouldn't reveal.
 
-1. Probe. Run `bash ./scripts/probe.sh` (read-only), then read the manfiests and runners it finds (including those in subfolders) for exact commands and quirks (watch-mode defaults, non-default package manager, required codegen, generated dirs)
-2. Ask, unless an existing context file already answers it, whether features use sequential `F<NNN>` IDs or issue-tracker IDs, and whether a board (Jira, Linear...) is in use (record the board and it's columns if it is).
+1. Probe. Run `bash ./scripts/probe.sh` (read-only), then read the manifests and runners it finds (including those in subfolders) for exact commands and quirks (watch-mode defaults, non-default package manager, required codegen, generated dirs)
+2. Ask, unless an existing context file already answers it, whether features use sequential `F<NNN>` IDs or issue-tracker IDs, and whether a board (Jira, Linear...) is in use (record the board and its columns if it is).
 3. If AGENTS.md, CLAUDE.md, CONTEXT.md exist audit it instead of overwriting. Propose removing stale paths and commands, moves mechanical style rules to a linter or CI, cuts generic advice and duplicates, and adds missing essentials.
   Add `@AGENTS.md` to `CLAUDE.md` if it has none. If there's only CLAUDE.md, propose moving its tool-neutral facts to a new AGENTS.md.
 4. Otherwise write AGENTS.md (~20-60 lines) in the shape of ./references/agents-template.md

@@ -1,27 +1,24 @@
 ---
 name: drive
-description: Used to build a new feature or resume, report on one in progress.
+description: Build a feature, resume work, or report its status with a delivery trail.
 ---
 # Drive
 
-Deliver the request end-to-end and leave a trail for audit. This only fxes what gets recorded, not how to engineer.
+Deliver the requested outcome and preserve the decisions and evidence needed to resume or review it. Only fixes what gets recorded; not how to engineer.
 
 ## Trail
-`features/<ID>/` contains the plan and evidence. The `plan.md` file is the contract for what was requested. It's not a task list.
-- Intent
-- Acceptance
-- Decisions
-- Evidence
-- Handoff
 
-Make commits with a `Feat: <ID> - <short description>`.
-<ID> is the ticket ID if given or configured in Agents.md, else what `./scripts/trail.sh next` prints.
-Write plan.md right away so the ID is taken. If two features end up with the same ID, suffix new onew with `F007.1`, `F007.2`, etc.
+Use `features/<ID>/plan.md` as the record of intent, acceptance, decisions, evidence and handoff. Start from `assets/plan-template.md` in this skill.
+
+Run `bash scripts/trail.sh status` for the inventory, `bash scripts/trail.sh show <ID>` for a record, or `bash scripts/trail.sh next` for the next sequential ID.
+
+Use the supplied ticket ID or the convention in AGENTS.md. Otherwise use the suggested `F<NNN>`. Claim <ID> promptly in plan. If concurrent work claims the same ID, coordinate and use a suffix such as `F007.1` for a new record.
 
 ## Flow
-1. Start or resume - If plan.md exists, check Handoff against working tree, commits, PR before next action.
-2. Plan - Write plan.md. Ask only about ambiguities that are expensive to reverse (data models, APIs, Auth, migrations).
-  Otherwise record the assumptions in Decisions.
-3. Build - Implement, each behavioour change leaves Evidence.
-4. Verify - Run tests. For code changes, get an independent audit of the diff against the plan.md (with the tools native reviewer where there is one, else use `diff-audtor`). If you skip audit, record why in Decisions.
-5. Finish - Update Acceptance, Handoff, and report what shipped. Commit and push, open PR (with `<ID> title`). Record the commit SHA in Evidence. If you have a PR, record the PR URL in Evidence. If you have a reviewer, record their name in Evidence.
+
+1. Start or resume. Read the plan and reconcile its handoff with the working tree, commits and any PR.
+2. Plan. Record observable acceptance outcomes. Ask only about consequential ambiguities that are expensive to reverse (such as data models, APIs or migrations). Record reasonable assumptions in Decisions.
+3. Build. Implement the request and record evidence for behavior changes. Evidence tied to Acceptance criteria decays fast if it's only pasted summaries. Store command outputs, test exit codes, and target commit SHAs so another developer can verify them.
+4. Verify. Run relevant tests and record commands, exit codes, results and revisions. For code changes, seek an independent review against the plan using the tool/harness' available reviewer or diff-auditor. Record the reviewer and findings, or explain why review was unavailable.
+5. Finish. Update acceptance and handoff. Record the tested code revision as `Verified-Commit: <SHA>` in Evidence. Record relevant PR links if present. Commit with `<ID> - <description>` when authorized. Push and open a PR titled with the ID when delivery is authorized. Report remaining blockers and unverified outcomes.
+The inventory marks verification stale when code outside `features/` differs from the recorded revision. It checks local Git ancestry for merge status, so squash merges may require manual confirmation.

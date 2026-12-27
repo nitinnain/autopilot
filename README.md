@@ -2,11 +2,18 @@
 
 An AI coding workflow that leaves a reliable delivery trail without impairing how the coding model thinks.
 
+Most agentic harnesses over-engineer internal state machines while leaving git history, approvals, and test proof ambiguous. Autopilot treats the repo's audit trail as the contract—instead of micromanaging how the model thinks.
+
 ## How to Use
 
 ```text
 /drive <Your Prompt>
 /drive <Feature-ID>
+```
+
+```bash
+# Drive skill's read-only helper: The inventory uses local worktrees and fetched refs. Sequential IDs are suggestions until a plan is created.
+cd ./skills/drive/scripts/trail.sh  # with status, next, show <ID>
 ```
 
 ## What It Does
@@ -31,4 +38,3 @@ Rigid `spec > plan > build > verify > ship` workflow skills add overhead without
 ## Agents
 
 * `diff-auditor` — A read-only subagent (`Read`, `Grep`, `Glob`, `Bash`) that audits a diff against `plan.md` for drift, missing evidence, and missing tests. It is the only agent Autopilot runs.
-

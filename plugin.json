@@ -1,0 +1,15 @@
+{
+  "name": "autopilot",
+  "displayName": "Autopilot",
+  "description": "AI coding workflow that leaves a reliable delivery trail",
+  "version": "0.1.0",
+  "author": { "name": "Nitin Nain", "url": "https://github.com/nitinnain" },
+  "homepage": "https://autopilot.nitinnain.com",
+  "repository": "https://github.com/nitinnain/autopilot",
+  "license": "MIT",
+  "keywords": ["skills", "agents", "drive", "plan", "build", "spec", "tdd", "review", "ship"],
+  "suggestedPrompts": [
+    "Initialize a lean AGENTS.md for this repo",
+    "Build the next unchecked task in the plan"
+  ]
+}

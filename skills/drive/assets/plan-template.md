@@ -1,20 +1,27 @@
-# <ID>: Title
+# <ID>: <Title>
+
 Started: YY-MM-DD Model: <model> Branch: `<ID-slug>`
 
 ## Intent
-> <request or source issue link; redact personal info>
+
+<Request or issue link>
 
 ## Acceptance
-- [ ] <observable outcomes>
+
+- [ ] <Observable outcome>
 
 ## Decisions
-- YY-MM-DD: <consequential assumption, trade-off, or deviation>
+
+- YY-MM-DD: <Consequential assumption or trade-off>
 
 ## Evidence
+
 | Check | Result | Revision | Note |
-|---||---||---||---|
+| --- | --- | --- | --- |
+| <check or command> | <result/exit codes> | <SHA> | <details or output path> |
 
 ## Handoff
+
 - PR: none
 - Blocker: none
 - Next: <next action>

@@ -1,8 +1,8 @@
 ---
-name: drive
+name: develop
 description: Build a feature, resume work, or report its status with a delivery trail.
 ---
-# Drive
+# Develop
 
 Deliver the requested outcome and preserve the decisions and evidence needed to resume or review it. Only fixes what gets recorded; not how to engineer.
 

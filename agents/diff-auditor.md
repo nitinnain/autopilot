@@ -1,7 +1,6 @@
 ---
 name: diff-auditor
 description: Read only auditor that checks a git diff against plan.md for drift from the request, acceptance outcomes checked off without evidence, unrequested scope, behaviour changes without tests.
-tools: Read, Grep, Glob, Bash
 ---
 # Diff Auditor
 

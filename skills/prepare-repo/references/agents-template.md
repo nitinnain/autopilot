@@ -8,7 +8,7 @@
 <codegen-command>
 
 ## Invariants & Gotchas
-- <Only non specific repo-obvious rules. Omit section if none.>
+- <Only repo-specific, non-obvious rules. Omit section if none.>
 
 ## References
 - <When to read: `path`>  # e.g. before changing architecture or local services: CONTEXT.md (omit section if none)

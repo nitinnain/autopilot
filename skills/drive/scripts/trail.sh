@@ -9,7 +9,7 @@
 #         stale     code changed after the verified revision
 #         unconfirmed  revision missing or rewritten (squash, rebase)
 # Once the verified commit is on the default branch, only later
-# "Feat: <ID> - " commits can make that feature stale.
+# "<ID> - " commits ("Feat: " prefix optional) can make that feature stale.
 set -euo pipefail
 shopt -s nullglob
 
@@ -102,7 +102,7 @@ if [ "$mode" = next ]; then
       < <(git ls-tree -d --name-only "$ref" features/)
   done <<< "$refs"
   while IFS= read -r id; do reserve_id "$id"; done \
-    < <(git log --all --format=%s 2>/dev/null | sed -nE 's/^Feat: ([Ff][0-9]+(\.[0-9]+)?) - .*/\1/p')
+    < <(git log --all --format=%s 2>/dev/null | sed -nE 's/^(Feat: )?([Ff][0-9]+(\.[0-9]+)?) - .*/\2/p')
   printf 'F%03d\n' "$next_number"
   exit 0
 fi
@@ -132,7 +132,7 @@ inspect_plan() {
   else
     content=$(git show "$ref:features/$id/plan.md" | tr -d '\r')
   fi
-  subject="^Feat: ${id//./\\.} - "
+  subject="^(Feat: )?${id//./\\.} - "
 
   if [ "$mode" = show ]; then
     matched=1

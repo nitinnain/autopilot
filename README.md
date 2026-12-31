@@ -12,8 +12,10 @@ Most agentic harnesses over-engineer internal state machines while leaving git h
 ```
 
 ```bash
-# Drive skill's read-only helper: The inventory uses local worktrees and fetched refs. Sequential IDs are suggestions until a plan is created.
-cd ./skills/drive/scripts/trail.sh  # with status, next, show <ID>
+# Drive skill's read-only helper.
+# The inventory uses local worktrees and fetched refs.
+# Sequential IDs are suggestions until a plan is created.
+bash /path/to/autopilot/skills/drive/scripts/trail.sh status   # or: next, show <ID>
 ```
 
 ## What It Does
